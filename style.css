@@ -272,6 +272,39 @@
          var(--c-navy-light) 60%
       );
    }
+
+   .about {
+      background-color: var(--c-navy-dark);
+      width: 1034px;
+      max-width: 100%;
+      height: auto;
+
+      .about__wrapper {
+         display: flex;
+         flex-flow: row wrap;
+      }
+      .about__wiggles {
+         padding-block: 25px;
+      }
+
+      .about__header {
+      }
+
+      .about__body {
+      }
+
+      .about__latestholo {
+      }
+
+      .about__favholo {
+      }
+
+      .about__interestholo {
+      }
+
+      .about__gameholo {
+      }
+   }
 }
 
 @layer utility {
