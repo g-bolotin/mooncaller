@@ -1,0 +1,297 @@
+@layer global, component, utility;
+
+@layer global {
+   /* Font Styles */
+   /* ibm-plex-mono-regular - latin */
+   @font-face {
+      font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+      font-family: "IBM Plex Mono";
+      font-style: normal;
+      font-weight: 400;
+      src: url("/fonts/ibm-plex-mono-v20-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+   }
+   /* ibm-plex-mono-700 - latin */
+   @font-face {
+      font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+      font-family: "IBM Plex Mono";
+      font-style: normal;
+      font-weight: 700;
+      src: url("/fonts/ibm-plex-mono-v20-latin-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+   }
+
+   /* upheaval pro */
+   @font-face {
+      font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+      font-family: "Upheaval Pro";
+      font-style: normal;
+      font-weight: 400;
+      src: url("/fonts/upheaval-pro-regular.ttf") format("truetype");
+   }
+
+   /* Fonts */
+   :root {
+      --fs-10: calc(10 / 16 * 1rem);
+      --fs-13: calc(13 / 16 * 1rem);
+      --fs-14: calc(14 / 16 * 1rem);
+      --fs-16: calc(16 / 16 * 1rem);
+      --fs-18: calc(18 / 16 * 1rem);
+      --fs-20: calc(20 / 16 * 1rem);
+      --fs-24: calc(24 / 16 * 1rem);
+      --fs-28: calc(28 / 16 * 1rem);
+      --fs-30: calc(30 / 16 * 1rem);
+      --fs-34: calc(34 / 16 * 1rem);
+      --fs-36: calc(36 / 16 * 1rem);
+      --fs-40: calc(40 / 16 * 1rem);
+      --fs-48: calc(48 / 16 * 1rem);
+      --fs-50: calc(50 / 16 * 1rem);
+      --fs-60: calc(60 / 16 * 1rem);
+      --fs-64: calc(64 / 16 * 1rem);
+      --fs-70: calc(70 / 16 * 1rem);
+      --fs-80: calc(80 / 16 * 1rem);
+      --fs-90: calc(90 / 16 * 1rem);
+      --fs-100: calc(100 / 16 * 1rem);
+      --fs-130: calc(130 / 16 * 1rem);
+      --fs-200: calc(200 / 16 * 1rem);
+
+      --font-size-topnav: var(--fs-40); /* Top Nav */
+      --font-size-h1: var(--fs-130); /* About */
+      --font-size-h2: var(--fs-100); /* Meowdy */
+      --font-size-h3: var(--fs-70); /* Latest */
+      --font-size-h4: var(--fs-60); /* Holos */
+      --font-size-h5: var(--fs-50); /* Changelog & Footer */
+
+      @media (width <= calc(600 / 16 * 1rem)) {
+         --font-size-topnav: var(--fs-16);
+         --font-size-h1: var(--fs-80);
+         --font-size-h2: var(--fs-64);
+         --font-size-h3: var(--fs-40);
+         --font-size-h4: var(--fs-40);
+         --font-size-h5: var(--fs-24);
+      }
+   }
+
+   /* Colors */
+   :root {
+      --c-yellow: hsl(52, 100%, 73%);
+      --c-orange: hsl(15, 76%, 66%);
+      --c-cyan: hsl(180, 100%, 82%);
+      --c-teal: hsl(156, 65%, 62%);
+      --c-navy-dark: hsl(236, 25%, 12%);
+      --c-navy-light: hsl(235, 40%, 31%);
+      --c-transparent: transparent;
+
+      --color-main-bg: var(--c-navy-dark);
+      --color-header-bg: var(--c-navy-light);
+      --color-hero-bg: var(--c-orange);
+
+      --color-text-dark: var(--c-navy-dark);
+      --color-text-light: var(--c-cyan);
+      --color-text-light-bold: var(--c-yellow);
+      --color-text-footer: var(--c-yellow);
+      --color-text-footer-nav: var(--c-teal);
+      --color-text-topnav: var(--c-yellow);
+      --color-text-topnav-hov: var(--c-cyan);
+
+      --color-text-holo-cyan: var(--c-cyan);
+      --color-text-holo-teal: var(--c-teal);
+      --color-text-holo-yellow: var(--c-yellow);
+      --color-text-holo-orange: var(--c-orange);
+   }
+
+   /* All Elements */
+   *,
+   *::before,
+   *::after {
+      box-sizing: border-box;
+   }
+
+   * {
+      margin: 0;
+   }
+
+   /* Body */
+   body {
+      font-family: "IBM Plex Mono", Arial, Helvetica, sans-serif;
+      line-height: 1.3;
+      color: var(--color-text-dark);
+      background-image: url("/img/blue-space-bg.png");
+      background-size: calc(1496 / 16 * 1rem) calc(3246 / 16 * 1rem);
+   }
+
+   p span {
+      display: block;
+      padding-bottom: var(--fs-30);
+
+      @media (width <= calc(600 / 16 * 1rem)) {
+         padding-bottom: var(--fs-16);
+      }
+   }
+
+   /* Headers */
+   h1,
+   h2,
+   h3,
+   h4,
+   h5 {
+      font-family: "Upheaval Pro", Arial, Helvetica, sans-serif;
+      line-height: 1.1;
+   }
+
+   h1 {
+      font-size: var(--font-size-h1);
+   }
+
+   h2 {
+      font-size: var(--font-size-h2);
+   }
+
+   h3 {
+      font-size: var(--font-size-h3);
+   }
+
+   h4 {
+      font-size: var(--font-size-h4);
+   }
+
+   h5 {
+      font-size: var(--font-size-h5);
+   }
+
+   /* Links */
+   a {
+      text-decoration: none;
+   }
+
+   /* Images */
+   img,
+   picture,
+   svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+   }
+
+   /* Content Wrapper Class */
+   .wrapper {
+      /* sets the max body width to 1728 (converted to rem) */
+      width: min(calc(100% - 48px), calc(1728 / 16 * 1rem));
+      margin-inline: auto; /* centers content */
+      display: flex;
+      flex-flow: column nowrap;
+      align-items: center;
+   }
+}
+
+@layer component {
+   /* Top Navigation */
+   .topnav {
+      .topnav__wrapper {
+         display: flex;
+         flex-flow: row wrap;
+         align-items: center;
+         justify-content: space-between;
+         padding-block: 24px;
+
+         @media (width <= calc(600 / 16 * 1rem)) {
+            padding-block: 10px;
+         }
+      }
+
+      .topnav__homelink {
+         &:hover {
+            opacity: 0.8;
+         }
+      }
+
+      .topnav__logo {
+         width: calc(143 / 16 * 1rem);
+         height: auto; /* maintain image ratio */
+
+         @media (width <= calc(600 / 16 * 1rem)) {
+            width: calc(87 / 16 * 1rem);
+         }
+      }
+
+      /* flex parent */
+      .topnav__links {
+         display: flex;
+         gap: 47px;
+         list-style-type: none; /* remove bullets from list */
+         padding: 0; /* remove default browser padding for ul */
+
+         /* media query to change gap btwn header links from 20px to 40px once the viewport is >600px*/
+         @media (width <= calc(600 / 16 * 1rem)) {
+            gap: 120px;
+         }
+      }
+
+      /* flex child, list item */
+      .topnav__item {
+      }
+
+      /* list links themselves */
+      .topnav__link {
+         font-family: "Upheaval Pro", Arial, Helvetica, sans-serif;
+         font-size: var(--font-size-topnav);
+         font-weight: 400;
+         color: var(--color-text-topnav);
+         &:hover {
+            color: var(--color-text-topnav-hov);
+            text-decoration: underline 2px;
+            text-underline-offset: 4px;
+         }
+      }
+   }
+   /* Welcome Box */
+   .welcome {
+      background-color: var(--c-orange);
+      width: 1034px;
+      max-width: 100%;
+      height: auto;
+      padding-block: 25px;
+      padding-inline: 52px;
+      text-align: justify;
+   }
+
+   .welcome__barrier {
+      background-image: linear-gradient(
+         to right,
+         var(--c-navy-light) 40%,
+         var(--c-orange) 60%
+      );
+      width: 1034px;
+      max-width: 100%;
+      height: 12px;
+      max-height: 100%;
+   }
+
+   .welcome__barrier--reverse {
+      background-image: linear-gradient(
+         to right,
+         var(--c-orange) 40%,
+         var(--c-navy-light) 60%
+      );
+   }
+}
+
+@layer utility {
+   /* For hiding elements for things like screen readers */
+   .visually-hidden {
+      position: absolute;
+      left: -10000px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+
+      /* Highlight skip links for keyboard users */
+      &.skip:focus {
+         height: auto;
+         width: auto;
+         left: 0;
+         background: white;
+         padding: 10px;
+         border: 1px solid;
+      }
+   }
+}
