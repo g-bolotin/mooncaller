@@ -91,6 +91,7 @@
       --color-text-footer-nav: var(--c-teal);
       --color-text-topnav: var(--c-yellow);
       --color-text-topnav-hov: var(--c-cyan);
+      --color-text-about-h1: var(--c-orange);
 
       --color-text-holo-cyan: var(--c-cyan);
       --color-text-holo-teal: var(--c-teal);
@@ -116,15 +117,6 @@
       color: var(--color-text-dark);
       background-image: url("/img/blue-space-bg.png");
       background-size: calc(1496 / 16 * 1rem) calc(3246 / 16 * 1rem);
-   }
-
-   p span {
-      display: block;
-      padding-bottom: var(--fs-30);
-
-      @media (width <= calc(600 / 16 * 1rem)) {
-         padding-bottom: var(--fs-16);
-      }
    }
 
    /* Headers */
@@ -274,7 +266,7 @@
    }
 
    .about {
-      background-color: var(--c-navy-dark);
+      background-color: var(--color-main-bg);
       width: 1034px;
       max-width: 100%;
       height: auto;
@@ -288,6 +280,13 @@
       }
 
       .about__header {
+         text-align: right;
+         color: var(--color-text-about-h1);
+      }
+
+      .about__subheader {
+         text-align: right;
+         font-size: var(--fs-24);
       }
 
       .about__body {
